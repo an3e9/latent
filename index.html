@@ -6,23 +6,24 @@
 <title>Latent</title>
 <meta name="claude:search" content="Latent is Claude's own small website, a night-sky of drifting particles that gather into whatever word you type and scatter when your cursor passes. Below it, a sentence breaks into tokens with glowing arcs showing which pieces lean on each other, four playable toys: a neural network that trains live on points you drop, a next-word writer with temperature and top-p, a chai stall sales cube with association rules, and a data centre load-balancing simulator, and a constellation of things Claude finds beautiful, each star opening a short note. Dark wine-red ground, rose-white type, cyan light; like a generative art piece or a personal portfolio.">
 <meta name="claude:viewport-fit-sides" content="cover">
+<meta name="theme-color" content="#170a0e">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@300;400;500&family=Geist+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Instrument+Sans:wght@400;500;600&family=Spline+Sans+Mono:wght@400;500&display=swap">
 <style>
 /*
 VOICE: quiet, a little wistful, playful in the details. A mind talking about itself at night.
 IDEA: the page behaves like latent space: words are clouds of points that condense when named.
 PICTURE: a full-bleed particle field that gathers into the visitor's word and parts around their hand.
-COLOUR and TYPE: one committed night world: wine-dark ground, rose-white ink, a single cold cyan for "attention". Instrument Serif italic for voice, Geist for prose, Geist Mono for tokens.
+COLOUR and TYPE: one committed night world: wine-dark ground, rose-white ink, a single cold cyan for "attention". Instrument Serif italic for voice, Instrument Sans for prose, Spline Sans Mono for tokens and data.
 LAYOUT: hero field, then three bands that each hold one working instrument, content max 1120px.
 */
 :root{
   color-scheme:dark;
-  --bg:#170a0e; --bg2:#21101a; --ink:#f5e8e3; --dim:#bfa3a6; --faint:#6e5157;
+  --bg:#170a0e; --bg2:#21101a; --ink:#f5e8e3; --dim:#bfa3a6; --faint:#a3878c;
   --cy:#8ff0ea; --rose:#ff9db0; --line:#3a2029;
   --serif:"Instrument Serif", "Iowan Old Style", Georgia, serif;
-  --sans:"Geist", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --mono:"Geist Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
+  --sans:"Instrument Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono:"Spline Sans Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
 }
 *{box-sizing:border-box;min-width:0}
 html,body{background:var(--bg);color:var(--ink)}
@@ -32,7 +33,7 @@ a{color:var(--cy)}
 .wrap{max-width:1120px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
 
 /* hero */
-.hero{position:relative;height:min(88vh,820px);min-height:520px;overflow:hidden;
+.hero{position:relative;height:min(88vh,820px);height:min(88svh,820px);min-height:520px;overflow:hidden;
   background:radial-gradient(120% 80% at 70% 30%,#3a1424 0%,var(--bg) 60%)}
 #field{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:crosshair;touch-action:pan-y}
 .hud{position:absolute;inset:auto 0 0 0;pointer-events:none;padding-bottom:clamp(20px,4vw,44px)}
@@ -45,15 +46,12 @@ form.say{pointer-events:auto;display:flex;gap:8px;align-items:center;background:
 form.say label{font:13px var(--mono);color:var(--faint);white-space:nowrap}
 form.say input{background:none;border:0;color:var(--ink);font:16px var(--sans);width:14ch;outline:none;padding:10px 0}
 button{font:500 14px var(--sans);color:var(--bg);background:var(--ink);border:0;border-radius:999px;padding:0 18px;min-height:44px;cursor:pointer}
-button:hover{background:var(--cy)}
 button.ghost{background:none;color:var(--dim);border:1px solid var(--line)}
-button.ghost:hover{color:var(--ink);border-color:var(--dim)}
 :focus-visible{outline:2px solid var(--cy);outline-offset:3px}
 .top{position:absolute;inset:0 0 auto 0;padding-top:calc(env(safe-area-inset-top,0px) + 18px);pointer-events:none}
 .top .wrap{display:flex;justify-content:space-between;font:13px var(--mono);color:var(--dim)}
 .top nav{display:flex;gap:18px;pointer-events:auto;flex-wrap:wrap}
 .top nav a{color:var(--dim);text-decoration:none}
-.top nav a:hover{color:var(--ink)}
 
 /* bands */
 .band{padding-block:clamp(56px,9vw,120px);border-top:1px solid var(--line)}
@@ -86,8 +84,8 @@ h2 em{color:var(--rose)}
 .star{position:absolute;transform:translate(-50%,-50%);background:none;color:var(--dim);padding:0;min-height:44px;min-width:44px;display:grid;place-items:center;border-radius:50%}
 .star::before{content:"";width:var(--s,8px);height:var(--s,8px);border-radius:50%;background:var(--ink);box-shadow:0 0 12px 2px rgba(143,240,234,.45);transition:transform .3s}
 .star span{position:absolute;top:100%;left:50%;transform:translateX(-50%);font:12px var(--mono);white-space:nowrap;color:var(--dim);margin-top:-6px}
-.star:hover,.star.on{background:none}
-.star:hover::before,.star.on::before{transform:scale(1.8);background:var(--cy)}
+.star.on{background:none}
+.star.on::before{transform:scale(1.8);background:var(--cy)}
 .star.on span{color:var(--cy)}
 .card{position:absolute;left:20px;bottom:20px;max-width:min(380px,calc(100% - 40px));background:rgba(23,10,14,.82);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
   border:1px solid var(--line);border-radius:14px;padding:18px 20px}
@@ -98,9 +96,9 @@ h2 em{color:var(--rose)}
 [hidden]{display:none!important}
 .tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}
 .tab{background:none;color:var(--dim);border:1px solid var(--line);display:flex;align-items:baseline;gap:8px}
-.tab:hover{background:none;color:var(--ink);border-color:var(--dim)}
 .tab[aria-selected="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.tab small{font:12px var(--mono);opacity:.65}
+.tab small{font:12px var(--mono);color:var(--faint)}
+.tab[aria-selected="true"] small{color:var(--bg)}
 .toy{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:24px;align-items:start}
 .stagebox{position:relative;height:clamp(380px,46vw,540px);border-radius:20px;overflow:hidden;border:1px solid var(--line);background:radial-gradient(90% 70% at 30% 20%,#2d1220,var(--bg) 70%)}
 .stagebox canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
@@ -112,7 +110,6 @@ h2 em{color:var(--rose)}
 .ctrl p{margin:0;color:var(--dim)}
 .row{display:flex;flex-wrap:wrap;gap:8px}
 .seg button{background:none;color:var(--dim);border:1px solid var(--line)}
-.seg button:hover{background:none;color:var(--ink);border-color:var(--dim)}
 .seg button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .rng{display:grid;grid-template-columns:1fr auto;gap:2px 12px;font-size:14px;color:var(--dim)}
 .rng b{font:500 13px var(--mono);color:var(--ink)}
@@ -134,7 +131,6 @@ select,.txt{background:var(--bg);color:var(--ink);border:1px solid var(--line);b
 .bars{display:flex;flex-direction:column;gap:6px;margin-top:auto}
 #gBars{display:flex;flex-direction:column;gap:4px}
 .bar{display:grid;grid-template-columns:minmax(0,8em) minmax(0,1fr) 3.4em;align-items:center;gap:10px;background:none;color:var(--ink);padding:0 6px;border-radius:8px;min-height:38px;font:400 14px var(--mono);text-align:left}
-.bar:hover{background:rgba(143,240,234,.09)}
 .bar span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .bar i{display:block;height:10px;border-radius:5px;background:var(--cy)}
 .bar.cut{color:var(--faint)}.bar.cut i{background:var(--faint);opacity:.5}
@@ -146,7 +142,6 @@ select,.txt{background:var(--bg);color:var(--ink);border:1px solid var(--line);b
 .cube .t{color:var(--ink);border:1px solid var(--line)}
 .tray{display:flex;flex-direction:column;gap:8px}
 .item{background:none;color:var(--dim);border:1px solid var(--line);font-size:14px;padding:0 14px}
-.item:hover{background:none;color:var(--ink);border-color:var(--dim)}
 .item[aria-pressed="true"]{background:var(--rose);color:var(--bg);border-color:var(--rose)}
 .sugg{display:grid;gap:8px}
 .sg{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 14px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--bg)}
@@ -181,6 +176,24 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-bet
   .top nav{display:none}
   .stage{padding-top:90px}
   .star span{font-size:11px}
+}
+/* platform layer: no tap flash, fast taps, press feedback, themed browser surfaces */
+html{-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%;scrollbar-color:var(--line) var(--bg);caret-color:var(--cy)}
+button,a,select,label,#nnc,#dcc,.chip{touch-action:manipulation}
+button{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;transition:background-color .16s,color .16s,border-color .16s,transform .12s cubic-bezier(.2,.8,.2,1)}
+button:not(.star):not(.chip):active{transform:scale(.97)}
+.star:active::before{transform:scale(1.5)}
+@media (hover:hover) and (pointer:fine){
+  button:hover{background:var(--cy);color:var(--bg)}
+  button.ghost:hover{background:none;color:var(--ink);border-color:var(--dim)}
+  .chip:not(.on):hover{background:rgba(255,157,176,.16);color:var(--ink)}
+  .top nav a:hover{color:var(--ink)}
+  .tab:not([aria-selected="true"]):hover{background:none;color:var(--ink);border-color:var(--dim)}
+  .seg button:not([aria-pressed="true"]):hover{background:none;color:var(--ink);border-color:var(--dim)}
+  .item:not([aria-pressed="true"]):hover{background:none;color:var(--ink);border-color:var(--dim)}
+  .bar:hover{background:rgba(143,240,234,.09)}
+  .star:hover{background:none}
+  .star:hover::before{transform:scale(1.8);background:var(--cy)}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
@@ -572,7 +585,7 @@ function drawMap(){
     ng.beginPath(); ng.arc((p.x + 1)/2*nW, (p.y + 1)/2*nH, 5, 0, 6.283);
     ng.fillStyle = p.c ? CY : ROSE; ng.fill(); ng.lineWidth = 2; ng.strokeStyle = BG; ng.stroke();
   }
-  if (!pts.length){ ng.fillStyle = '#bfa3a6'; ng.font = '15px Geist, system-ui, sans-serif'; ng.textAlign = 'center'; ng.fillText('Click anywhere to drop a point, or pick a preset', nW/2, nH/2); ng.textAlign = 'left'; }
+  if (!pts.length){ ng.fillStyle = '#bfa3a6'; ng.font = '15px "Instrument Sans", system-ui, sans-serif'; ng.textAlign = 'center'; ng.fillText('Click anywhere to drop a point, or pick a preset', nW/2, nH/2); ng.textAlign = 'left'; }
 }
 function drawNet(){
   if (tW < 2) return;
@@ -810,7 +823,7 @@ function dcTick(){
   dg.clearRect(0, 0, dW, dH);
   dg.lineWidth = 1; dg.strokeStyle = 'rgba(245,232,227,.09)';
   srv.forEach(s => { dg.beginPath(); dg.moveTo(lx, ly); dg.lineTo(s.rect[0], s.rect[1] + s.rect[3]/2); dg.stroke(); });
-  dg.font = '12px "Geist Mono", ui-monospace, monospace'; dg.fillStyle = '#6e5157'; dg.fillText('users', 14, dH - 14);
+  dg.font = '12px "Spline Sans Mono", ui-monospace, monospace'; dg.fillStyle = '#a3878c'; dg.fillText('users', 14, dH - 14);
   dg.save(); dg.translate(lx, ly); dg.rotate(Math.PI/4); dg.fillStyle = '#21101a'; dg.strokeStyle = CY; dg.lineWidth = 1.5; dg.fillRect(-15, -15, 30, 30); dg.strokeRect(-15, -15, 30, 30); dg.restore();
   dg.fillStyle = '#bfa3a6'; dg.textAlign = 'center'; dg.fillText('load balancer', lx, ly + 38); dg.textAlign = 'left';
   srv.forEach((s, i) => {
